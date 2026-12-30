@@ -7,99 +7,114 @@
 <meta name="description" content="Portfolio de Landy RAHANITRINIAINA, ingénieure Linux et DevOps : infrastructure Linux, virtualisation, cloud et automatisation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#0f2238; --navy2:#16314f; --blue:#2b6cb0; --sky:#4a9be8;
-  --bg:#f5f8fc; --card:#ffffff; --text:#1b2533; --muted:#5a6778; --line:#dde5ee;
+  --ink:#0f1c2e;      /* fond principal, bleu nuit */
+  --panel:#15263b;    /* surfaces */
+  --line:#2a4059;     /* traits du schéma et bordures */
+  --text:#e6edf5;
+  --muted:#9fb2c7;
+  --signal:#5ab4ec;   /* accent unique : bleu signal */
+  --sans:"IBM Plex Sans",Arial,sans-serif;
+  --mono:"IBM Plex Mono",Consolas,monospace;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--text);background:var(--bg);line-height:1.6;font-size:16px}
-a{color:var(--blue)}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--ink);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.6}
+a{color:var(--signal)}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 
-/* Navigation */
-nav{position:sticky;top:0;z-index:10;background:rgba(15,34,56,.96);backdrop-filter:blur(6px)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:58px;gap:16px}
-nav .brand{color:#fff;font-weight:700;text-decoration:none;letter-spacing:.02em}
-nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
-nav ul a{color:#cfe0f2;text-decoration:none;font-size:14px;font-weight:500}
-nav ul a:hover{color:#fff}
+nav{position:sticky;top:0;z-index:10;background:rgba(15,28,46,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:56px;gap:16px}
+nav .brand{font-family:var(--mono);color:var(--text);text-decoration:none;font-size:15px}
+nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{color:var(--muted);text-decoration:none;font-size:15px}
+nav ul a:hover{color:var(--text)}
 
-/* Accueil */
-header.hero{background:var(--navy);color:#fff;padding:64px 0 72px;border-bottom:6px solid var(--blue)}
-.hero .wrap{display:flex;align-items:center;gap:48px}
-.hero img{width:200px;height:200px;border-radius:50%;object-fit:cover;border:6px solid var(--blue);flex:none}
-.hero h1{margin:0;font-size:40px;line-height:1.15;font-weight:800}
-.hero .role{margin:8px 0 16px;color:#9cc6f2;font-size:20px;font-weight:600}
-.hero p{margin:0 0 24px;color:#dbe6f2;max-width:560px}
+.hero{position:relative;border-bottom:1px solid var(--line);
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:32px 32px;background-position:-1px -1px}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 30%,rgba(15,28,46,.82) 60%,rgba(15,28,46,.55))}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding-top:72px;padding-bottom:72px}
+.id{display:flex;align-items:center;gap:18px;margin-bottom:28px}
+.id img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--signal)}
+.id p{margin:0;font-family:var(--mono);font-size:15px;color:var(--muted)}
+.hero h1{margin:0 0 8px;font-size:46px;line-height:1.08;font-weight:700;letter-spacing:-.01em}
+.hero .role{margin:0 0 20px;font-size:21px;color:var(--signal);font-weight:500}
+.hero .intro{margin:0 0 30px;color:var(--muted);max-width:30em}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:8px;font-weight:600;text-decoration:none;font-size:15px}
-.btn.primary{background:var(--sky);color:#06203a}
-.btn.primary:hover{background:#6fb2f0}
-.btn.ghost{border:1.5px solid #9cc6f2;color:#fff}
-.btn.ghost:hover{background:var(--navy2)}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:4px;font-weight:600;font-size:15px;text-decoration:none}
+.btn.primary{background:var(--signal);color:#06203a}
+.btn.primary:hover{background:#7cc5f2}
+.btn.ghost{border:1px solid var(--line);color:var(--text);background:var(--ink)}
+.btn.ghost:hover{border-color:var(--signal)}
+.diagram{width:100%;height:auto}
+.diagram text{font-family:var(--mono)}
 
-/* Sections */
-section{padding:64px 0}
-section h2{margin:0 0 28px;font-size:26px;color:var(--navy);display:flex;align-items:center;gap:14px}
-section h2::after{content:"";flex:1;height:1px;background:var(--line)}
-.about p{max-width:760px;margin:0 0 14px}
+section{padding:80px 0;border-bottom:1px solid var(--line)}
+h2{margin:0 0 10px;font-size:30px;font-weight:600;letter-spacing:-.01em}
+.lead{margin:0 0 36px;color:var(--muted);max-width:42em}
+.about p{max-width:42em;margin:0 0 14px}
 
-/* Compétences */
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.skill{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
-.skill h3{margin:0 0 10px;font-size:15px;color:var(--navy)}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{font-size:13px;padding:3px 10px;border-radius:999px;background:#eaf2fb;color:#1c4f85}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin:0}
+.skills div{display:grid;grid-template-columns:180px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.skills dt{font-weight:600}
+.skills dd{margin:0;color:var(--muted)}
 
-/* Projets */
-.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
-.project{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:10px}
-.project h3{margin:0;font-size:17px;color:var(--navy)}
-.project p{margin:0;color:var(--muted);font-size:15px}
-.badge{align-self:flex-start;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:#fff4e0;color:#8a5300}
-.note{margin:0 0 22px;color:var(--muted)}
-.case{margin:0;padding-left:18px;color:var(--text);font-size:14px}
-.case li{margin:0 0 3px}
-.project a{font-size:14px;font-weight:600;text-decoration:none;margin-top:auto}
+.cases{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.case{background:var(--panel);padding:28px}
+.case h3{margin:0 0 6px;font-size:19px;font-weight:600}
+.case p{margin:0 0 14px;color:var(--muted)}
+.case ul{margin:0 0 16px;padding-left:18px}
+.case li{margin:0 0 4px;font-size:15px}
+.stack{margin:0;font-family:var(--mono);font-size:14px;color:var(--signal)}
+.case .stack{color:var(--signal)}
 
-/* Parcours */
-.timeline{position:relative;margin:0;padding:0 0 0 28px;list-style:none;border-left:2px solid var(--line)}
-.timeline li{position:relative;margin:0 0 30px}
-.timeline li::before{content:"";position:absolute;left:-36px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--blue);border:3px solid var(--bg)}
-.timeline h3{margin:0;font-size:17px;color:var(--navy)}
-.timeline .meta{color:var(--muted);font-size:14px;margin:2px 0 8px}
+.repos{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.repos li{display:grid;grid-template-columns:300px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.repos a{font-family:var(--mono);font-size:16px;font-weight:500;text-decoration:none;word-break:break-word}
+.repos a:hover{text-decoration:underline}
+.repos h3{margin:4px 0 0;font-size:15px;font-weight:400;color:var(--muted)}
+.repos p{margin:0 0 8px}
+
+.timeline{list-style:none;margin:0;padding:0 0 0 28px;border-left:2px solid var(--line)}
+.timeline > li{position:relative;margin:0 0 36px}
+.timeline > li::before{content:"";position:absolute;left:-36px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--ink);border:3px solid var(--signal)}
+.timeline h3{margin:0;font-size:19px;font-weight:600}
+.timeline .org{margin:2px 0 10px;color:var(--muted)}
+.timeline .org span{font-family:var(--mono);font-size:14px;margin-left:12px;color:var(--signal)}
 .timeline ul{margin:0;padding-left:18px}
 .timeline ul li{margin:0 0 4px}
-.timeline ul li::before{display:none}
 
-/* Formation */
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:32px}
-.list{margin:0;padding:0;list-style:none}
-.list li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:14px}
-.list .y{color:var(--blue);font-weight:700;min-width:44px}
-.list b{color:var(--navy);font-weight:600}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.list .y{font-family:var(--mono);color:var(--signal);font-size:15px}
+.list small{display:block;color:var(--muted);font-size:15px}
+.cols h2{font-size:24px;margin-bottom:18px}
 
-/* Contact */
-.contact{background:var(--navy);color:#fff;text-align:center}
-.contact h2{color:#fff;justify-content:center}
-.contact h2::after{display:none}
-.contact p{color:#dbe6f2;margin:0 0 22px}
-footer{background:#0a1828;color:#8ea3b8;text-align:center;font-size:13px;padding:18px 0}
+.contact{border-bottom:0}
+.contact p{color:var(--muted);margin:0 0 26px}
+footer{padding:24px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 
-@media (max-width:760px){
-  .hero .wrap{flex-direction:column;text-align:center;gap:24px}
-  .hero img{width:160px;height:160px}
-  .hero h1{font-size:30px}
-  .hero p{margin-left:auto;margin-right:auto}
-  .btns{justify-content:center}
-  .cols{grid-template-columns:1fr}
-  nav ul{gap:12px;justify-content:center}
-  nav ul a{font-size:13px}
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:48px;padding-bottom:48px}
+  .hero::before{background:rgba(15,28,46,.9)}
+  .skills,.cols,.cases{grid-template-columns:1fr}
+  .repos li{grid-template-columns:1fr;gap:6px}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .hero h1{font-size:34px}
+  .skills div{grid-template-columns:1fr;gap:4px}
   nav .brand{display:none}
   nav .wrap{justify-content:center}
+  nav ul{gap:14px;justify-content:center}
+  nav ul a{font-size:14px}
+  section{padding:56px 0}
 }
 </style>
 </head>
@@ -107,7 +122,7 @@ footer{background:#0a1828;color:#8ea3b8;text-align:center;font-size:13px;padding
 
 <nav aria-label="Navigation principale">
   <div class="wrap">
-    <a class="brand" href="#accueil">Landy RAHANITRINIAINA</a>
+    <a class="brand" href="#accueil">landyh-devops</a>
     <ul>
       <li><a href="#a-propos">À propos</a></li>
       <li><a href="#competences">Compétences</a></li>
@@ -121,17 +136,62 @@ footer{background:#0a1828;color:#8ea3b8;text-align:center;font-size:13px;padding
 
 <header class="hero" id="accueil">
   <div class="wrap">
-    <img src="photo.jpg" alt="Photo de Landy RAHANITRINIAINA">
     <div>
+      <div class="id">
+        <img src="photo.jpg" alt="Photo de Landy RAHANITRINIAINA">
+        <p>Antananarivo, Madagascar</p>
+      </div>
       <h1>Landy Nirina RAHANITRINIAINA</h1>
       <p class="role">Ingénieure Linux &amp; DevOps</p>
-      <p>Solutions Engineer avec près de 5 ans d’expérience en infrastructure Linux, virtualisation, cloud et automatisation.</p>
+      <p class="intro">Solutions Engineer avec près de 5 ans d’expérience en infrastructure Linux, virtualisation, cloud et automatisation.</p>
       <div class="btns">
         <a class="btn primary" href="CV_Landy%20Rahanitriniaina.pdf" download="CV_Landy Rahanitriniaina.pdf">Télécharger mon CV</a>
         <a class="btn ghost" href="https://github.com/landyh-devops">Voir mon GitHub</a>
-        <a class="btn ghost" href="#contact">Me contacter</a>
       </div>
     </div>
+
+    <svg class="diagram" viewBox="0 0 460 400" role="img" aria-label="Schéma des couches d'infrastructure : accès et sécurité, plateforme applicative, virtualisation et cloud, serveurs Linux, avec CI/CD, IaC, supervision et sauvegarde autour.">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5ab4ec"/></marker>
+      </defs>
+      <g font-size="13">
+        <rect x="20" y="16" width="300" height="56" rx="3" fill="#15263b" stroke="#5ab4ec"/>
+        <text x="36" y="40" fill="#e6edf5">Accès et sécurité</text>
+        <text x="36" y="59" fill="#9fb2c7" font-size="11.5">pare-feu, reverse proxy, CDN / WAF</text>
+
+        <rect x="20" y="108" width="300" height="56" rx="3" fill="#15263b" stroke="#2a4059"/>
+        <text x="36" y="132" fill="#e6edf5">Plateforme applicative</text>
+        <text x="36" y="151" fill="#9fb2c7" font-size="11.5">Docker, Kubernetes, Helm</text>
+
+        <rect x="20" y="200" width="300" height="56" rx="3" fill="#15263b" stroke="#2a4059"/>
+        <text x="36" y="224" fill="#e6edf5">Virtualisation et cloud</text>
+        <text x="36" y="243" fill="#9fb2c7" font-size="11.5">vSphere, Proxmox, AWS</text>
+
+        <rect x="20" y="292" width="300" height="56" rx="3" fill="#15263b" stroke="#2a4059"/>
+        <text x="36" y="316" fill="#e6edf5">Serveurs Linux</text>
+        <text x="36" y="335" fill="#9fb2c7" font-size="11.5">Debian, Ubuntu, CentOS, AlmaLinux</text>
+
+        <g stroke="#5ab4ec" stroke-width="1.5" marker-end="url(#arr)">
+          <line x1="170" y1="72" x2="170" y2="106"/>
+          <line x1="170" y1="164" x2="170" y2="198"/>
+          <line x1="170" y1="256" x2="170" y2="290"/>
+        </g>
+
+        <rect x="350" y="16" width="92" height="332" rx="3" fill="none" stroke="#2a4059" stroke-dasharray="4 4"/>
+        <text x="396" y="70" fill="#e6edf5" text-anchor="middle">CI/CD</text>
+        <text x="396" y="88" fill="#9fb2c7" font-size="11" text-anchor="middle">GitHub</text>
+        <text x="396" y="102" fill="#9fb2c7" font-size="11" text-anchor="middle">Actions</text>
+        <text x="396" y="168" fill="#e6edf5" text-anchor="middle">IaC</text>
+        <text x="396" y="186" fill="#9fb2c7" font-size="11" text-anchor="middle">Terraform</text>
+        <text x="396" y="200" fill="#9fb2c7" font-size="11" text-anchor="middle">Ansible</text>
+        <text x="396" y="262" fill="#e6edf5" text-anchor="middle">Supervision</text>
+        <text x="396" y="280" fill="#9fb2c7" font-size="11" text-anchor="middle">Nagios</text>
+        <text x="396" y="294" fill="#9fb2c7" font-size="11" text-anchor="middle">Grafana</text>
+        <g stroke="#2a4059"><line x1="320" y1="44" x2="350" y2="44"/><line x1="320" y1="136" x2="350" y2="136"/><line x1="320" y1="228" x2="350" y2="228"/><line x1="320" y1="320" x2="350" y2="320"/></g>
+
+        <text x="20" y="384" fill="#9fb2c7" font-size="11.5">Sauvegarde et reprise à chaque couche : Veeam, Bash, PRA</text>
+      </g>
+    </svg>
   </div>
 </header>
 
@@ -140,7 +200,7 @@ footer{background:#0a1828;color:#8ea3b8;text-align:center;font-size:13px;padding
 <section class="about" id="a-propos">
   <div class="wrap">
     <h2>À propos</h2>
-    <p>J’administre des serveurs Linux en production depuis 2022 : déploiement, sécurisation, supervision, sauvegardes et résolution d’incidents. J’aime automatiser les tâches répétitives avec Bash, Ansible et Terraform, et documenter clairement ce que je mets en place.</p>
+    <p>J’administre des serveurs Linux en production depuis 2022 : déploiement, sécurisation, supervision, sauvegardes et résolution d’incidents. J’automatise les tâches répétitives avec Bash, Ansible et Terraform, et je documente clairement ce que je mets en place.</p>
     <p>Aujourd’hui Solutions Engineer, j’accompagne des projets d’infrastructure de la conception à la mise en service : architecture, dimensionnement, déploiement, documentation et transfert aux équipes d’exploitation.</p>
   </div>
 </section>
@@ -148,61 +208,62 @@ footer{background:#0a1828;color:#8ea3b8;text-align:center;font-size:13px;padding
 <section id="competences">
   <div class="wrap">
     <h2>Compétences</h2>
-    <div class="skills">
-      <div class="skill"><h3>Systèmes</h3><div class="tags"><span class="tag">Linux</span><span class="tag">Debian</span><span class="tag">Ubuntu</span><span class="tag">CentOS</span><span class="tag">AlmaLinux</span><span class="tag">Windows Server</span><span class="tag">Samba</span></div></div>
-      <div class="skill"><h3>Serveurs web et applicatifs</h3><div class="tags"><span class="tag">Apache</span><span class="tag">Nginx</span><span class="tag">Tomcat</span><span class="tag">PHP-FPM</span><span class="tag">cPanel / Plesk</span></div></div>
-      <div class="skill"><h3>Automatisation</h3><div class="tags"><span class="tag">Bash</span><span class="tag">Ansible</span><span class="tag">Terraform</span><span class="tag">Python</span></div></div>
-      <div class="skill"><h3>Conteneurs et orchestration</h3><div class="tags"><span class="tag">Docker</span><span class="tag">Docker Compose</span><span class="tag">Kubernetes</span><span class="tag">EKS Anywhere</span><span class="tag">Helm</span></div></div>
-      <div class="skill"><h3>Virtualisation</h3><div class="tags"><span class="tag">VMware vSphere</span><span class="tag">ESXi</span><span class="tag">Proxmox VE</span></div></div>
-      <div class="skill"><h3>Cloud AWS</h3><div class="tags"><span class="tag">EC2</span><span class="tag">S3</span><span class="tag">CloudFront</span><span class="tag">IoT Core</span><span class="tag">Lambda</span><span class="tag">IAM</span></div></div>
-      <div class="skill"><h3>CI/CD</h3><div class="tags"><span class="tag">Git</span><span class="tag">GitHub Actions</span><span class="tag">Jenkins</span></div></div>
-      <div class="skill"><h3>Supervision</h3><div class="tags"><span class="tag">Nagios</span><span class="tag">Monit</span><span class="tag">ntopng</span><span class="tag">Grafana</span></div></div>
-      <div class="skill"><h3>Réseau et sécurité</h3><div class="tags"><span class="tag">MikroTik</span><span class="tag">pfSense / OPNsense</span><span class="tag">Fortinet</span><span class="tag">Fail2ban</span><span class="tag">VPN</span></div></div>
-      <div class="skill"><h3>Messagerie et bases</h3><div class="tags"><span class="tag">Postfix</span><span class="tag">SPF / DKIM / DMARC</span><span class="tag">MariaDB</span><span class="tag">PostgreSQL</span></div></div>
-    </div>
+    <p class="lead">Les technologies que j’utilise au quotidien ou que j’ai mises en œuvre en production.</p>
+    <dl class="skills">
+      <div><dt>Systèmes</dt><dd>Linux (Debian, Ubuntu, CentOS, AlmaLinux), Windows Server, Samba</dd></div>
+      <div><dt>Serveurs web</dt><dd>Apache, Nginx, Tomcat, PHP-FPM, cPanel, Plesk</dd></div>
+      <div><dt>Automatisation</dt><dd>Bash, Ansible, Terraform, Python</dd></div>
+      <div><dt>Conteneurs</dt><dd>Docker, Docker Compose, Kubernetes, EKS Anywhere, Helm</dd></div>
+      <div><dt>Virtualisation</dt><dd>VMware vSphere, ESXi, Proxmox VE</dd></div>
+      <div><dt>Cloud AWS</dt><dd>EC2, S3, CloudFront, IAM, IoT Core, Lambda</dd></div>
+      <div><dt>CI/CD</dt><dd>Git, GitHub Actions, Jenkins</dd></div>
+      <div><dt>Supervision</dt><dd>Nagios, Monit, ntopng, Grafana</dd></div>
+      <div><dt>Réseau et sécurité</dt><dd>MikroTik, pfSense, OPNsense, Fortinet, Fail2ban, VPN</dd></div>
+      <div><dt>Messagerie et bases</dt><dd>Postfix, SPF, DKIM, DMARC, MariaDB, MySQL, PostgreSQL</dd></div>
+    </dl>
   </div>
 </section>
 
 <section id="realisations">
   <div class="wrap">
     <h2>Réalisations professionnelles</h2>
-    <p class="note">Exemples de projets décrits de façon générale. Par confidentialité, aucun client, chiffre, configuration ni document n’est publié.</p>
-    <div class="projects">
-      <article class="project">
+    <p class="lead">Projets décrits de façon générale. Par confidentialité, aucun client, chiffre, configuration ni document n’est publié.</p>
+    <div class="cases">
+      <article class="case">
         <h3>Plateforme Kubernetes sur site</h3>
         <p>Cluster Kubernetes de production hébergé sur une infrastructure virtualisée.</p>
-        <ul class="case"><li>Architecture, dimensionnement et documentation</li><li>Déploiement de bout en bout et API haute disponibilité</li><li>Load balancer, Ingress et stockage partagé via Helm</li><li>Accès sécurisés par certificats et RBAC</li></ul>
-        <div class="tags"><span class="tag">Kubernetes</span><span class="tag">vSphere</span><span class="tag">Helm</span></div>
+        <ul><li>Architecture, dimensionnement et documentation</li><li>Déploiement de bout en bout, API haute disponibilité</li><li>Load balancer, Ingress et stockage partagé via Helm</li><li>Accès sécurisés par certificats et RBAC</li></ul>
+        <p class="stack">Kubernetes, vSphere, Helm</p>
       </article>
-      <article class="project">
+      <article class="case">
         <h3>Cluster de reprise d’activité</h3>
         <p>Plateforme Kubernetes de secours, indépendante du site principal.</p>
-        <ul class="case"><li>Conception détaillée et dimensionnement</li><li>Documentation de déploiement pour l’exploitation</li><li>Sauvegarde et restauration des applications</li><li>Plan de recette</li></ul>
-        <div class="tags"><span class="tag">Kubernetes</span><span class="tag">Sauvegarde</span><span class="tag">Pare-feu</span></div>
+        <ul><li>Conception détaillée et dimensionnement</li><li>Documentation de déploiement pour l’exploitation</li><li>Sauvegarde et restauration des applications</li><li>Plan de recette</li></ul>
+        <p class="stack">Kubernetes, sauvegarde, pare-feu</p>
       </article>
-      <article class="project">
+      <article class="case">
         <h3>Archivage légal sur le cloud</h3>
         <p>Documents conservés sans modification ni suppression possible pendant la durée légale.</p>
-        <ul class="case"><li>Estimation des coûts</li><li>Conception et documentation</li><li>Stockage immuable et cycle de vie automatique</li><li>Accès par équipe, MFA et journalisation</li></ul>
-        <div class="tags"><span class="tag">Amazon S3</span><span class="tag">Object Lock</span><span class="tag">IAM</span></div>
+        <ul><li>Estimation des coûts</li><li>Conception et documentation</li><li>Stockage immuable et cycle de vie automatique</li><li>Accès par équipe, MFA et journalisation</li></ul>
+        <p class="stack">Amazon S3, Object Lock, IAM</p>
       </article>
-      <article class="project">
+      <article class="case">
         <h3>Hébergement web et messagerie</h3>
-        <p>Solution d’hébergement de sites et de boîtes mail adaptée à un budget serré.</p>
-        <ul class="case"><li>Dimensionnement service par service</li><li>Chiffrage et nomenclature</li><li>Sécurité en deux couches : CDN/WAF et protection serveur</li><li>Sauvegardes quotidiennes séparées</li></ul>
-        <div class="tags"><span class="tag">cPanel</span><span class="tag">CDN / WAF</span><span class="tag">Sauvegarde</span></div>
+        <p>Hébergement de sites et de boîtes mail adapté à un budget serré.</p>
+        <ul><li>Dimensionnement service par service</li><li>Chiffrage et nomenclature</li><li>Sécurité en deux couches : CDN/WAF et protection serveur</li><li>Sauvegardes quotidiennes séparées</li></ul>
+        <p class="stack">cPanel, CDN / WAF, sauvegarde</p>
       </article>
-      <article class="project">
+      <article class="case">
         <h3>Modernisation d’une infrastructure serveur</h3>
         <p>Remplacement d’un serveur ancien par une architecture virtualisée et sécurisée.</p>
-        <ul class="case"><li>Un environnement isolé par service</li><li>Pare-feu et reverse proxy comme points d’entrée uniques</li><li>Sauvegarde chiffrée hors site et plan de reprise</li><li>Conformité aux exigences</li></ul>
-        <div class="tags"><span class="tag">Proxmox VE</span><span class="tag">Pare-feu</span><span class="tag">Docker</span></div>
+        <ul><li>Un environnement isolé par service</li><li>Pare-feu et reverse proxy comme points d’entrée uniques</li><li>Sauvegarde chiffrée hors site et plan de reprise</li><li>Conformité aux exigences</li></ul>
+        <p class="stack">Proxmox VE, pare-feu, Docker</p>
       </article>
-      <article class="project">
+      <article class="case">
         <h3>Renouvellement réseau et sécurité</h3>
         <p>Architecture réseau et sécurité multi-sites, avec plusieurs constructeurs.</p>
-        <ul class="case"><li>Conception de l’architecture logique et physique</li><li>Matrice de câblage et plan de baies</li><li>Contrôle de cohérence entre schéma et commande</li><li>Revue de la segmentation des flux</li></ul>
-        <div class="tags"><span class="tag">Pare-feu NGFW</span><span class="tag">Switching</span><span class="tag">Wi-Fi</span></div>
+        <ul><li>Architecture logique et physique</li><li>Matrice de câblage et plan de baies</li><li>Contrôle de cohérence entre schéma et commande</li><li>Revue de la segmentation des flux</li></ul>
+        <p class="stack">Pare-feu NGFW, switching, Wi-Fi</p>
       </article>
     </div>
   </div>
@@ -211,67 +272,28 @@ footer{background:#0a1828;color:#8ea3b8;text-align:center;font-size:13px;padding
 <section id="projets">
   <div class="wrap">
     <h2>Projets GitHub</h2>
-    <p class="note">Versions génériques et anonymisées de réalisations professionnelles : le code est recréé, sans aucune donnée réelle.</p>
-    <div class="projects">
-      <article class="project">
-        <h3>Magento isolé dans Docker</h3>
-        <p>Un site Magento 2.4.1 incompatible avec les versions du serveur, isolé dans des conteneurs derrière Apache en reverse proxy.</p>
-        <div class="tags"><span class="tag">Docker Compose</span><span class="tag">Nginx</span><span class="tag">PHP-FPM</span><span class="tag">MariaDB</span><span class="tag">Redis</span></div>
-        <a href="https://github.com/landyh-devops/docker-magento-stack">Voir le code sur GitHub →</a>
-      </article>
-      <article class="project">
-        <h3>Serveur Samba automatisé</h3>
-        <p>Installation et mise à jour de Samba, création des utilisateurs, mots de passe et groupes avec Ansible et Ansible Vault.</p>
-        <div class="tags"><span class="tag">Ansible</span><span class="tag">Jinja2</span><span class="tag">Vault</span><span class="tag">Samba</span></div>
-        <a href="https://github.com/landyh-devops/ansible-samba-users">Voir le code sur GitHub →</a>
-      </article>
-      <article class="project">
-        <h3>Réponse à incidents de sécurité</h3>
-        <p>Outils et procédures tirés de deux incidents réels : un cryptominer sur un compte oublié et un site piraté par upload.</p>
-        <div class="tags"><span class="tag">Bash</span><span class="tag">inotify</span><span class="tag">Fail2ban</span><span class="tag">Apache</span></div>
-        <a href="https://github.com/landyh-devops/security-incident-playbooks">Voir le code sur GitHub →</a>
-      </article>
-      <article class="project">
-        <h3>Sauvegardes en Bash</h3>
-        <p>Sauvegarde et restauration des bases et des sites, rotation, alertes mail et recherche de fichiers par date.</p>
-        <div class="tags"><span class="tag">Bash</span><span class="tag">mysqldump</span><span class="tag">rsync</span><span class="tag">cron</span></div>
-        <a href="https://github.com/landyh-devops/bash-backup-toolkit">Voir le code sur GitHub →</a>
-      </article>
-      <article class="project">
-        <h3>Supervision et alertes</h3>
-        <p>Seuils CPU, RAM et disque, alertes mail et redémarrage automatique des services avec Nagios, Monit et ntopng.</p>
-        <div class="tags"><span class="tag">Nagios</span><span class="tag">NRPE</span><span class="tag">Monit</span><span class="tag">ntopng</span></div>
-        <a href="https://github.com/landyh-devops/monitoring-nagios-monit">Voir le code sur GitHub →</a>
-      </article>
-      <article class="project">
-        <h3>Messagerie et délivrabilité</h3>
-        <p>Serveur mail interne relié à un hébergeur : relais SMTP authentifié, Fetchmail, SPF, DKIM et DMARC.</p>
-        <div class="tags"><span class="tag">Postfix</span><span class="tag">SASL</span><span class="tag">Fetchmail</span><span class="tag">DNS</span></div>
-        <a href="https://github.com/landyh-devops/mail-server-hardening">Voir le code sur GitHub →</a>
-      </article>
-      <article class="project">
-        <h3>QoS MikroTik</h3>
-        <p>Partage équitable de la bande passante, limite par utilisateur et priorité aux visioconférences.</p>
-        <div class="tags"><span class="tag">RouterOS</span><span class="tag">PCQ</span><span class="tag">Mangle</span><span class="tag">Queue tree</span></div>
-        <a href="https://github.com/landyh-devops/mikrotik-qos-config">Voir le code sur GitHub →</a>
-      </article>
-      <article class="project">
-        <h3>Pipeline GPS vers AWS</h3>
-        <p>Traceurs Teltonika vers Flespi, AWS IoT Core et une Lambda Python qui valide et stocke les positions.</p>
-        <div class="tags"><span class="tag">AWS IoT Core</span><span class="tag">Lambda</span><span class="tag">Python</span><span class="tag">Terraform</span></div>
-        <a href="https://github.com/landyh-devops/iot-gps-aws-pipeline">Voir le code sur GitHub →</a>
-      </article>
-    </div>
+    <p class="lead">Versions génériques de réalisations professionnelles : le code est recréé avec des valeurs fictives, documenté et testé automatiquement.</p>
+    <ul class="repos">
+      <li><div><a href="https://github.com/landyh-devops/docker-magento-stack">docker-magento-stack</a><h3>Magento isolé dans Docker</h3></div><div><p>Un site Magento 2.4.1 incompatible avec les versions du serveur, isolé dans des conteneurs derrière Apache en reverse proxy.</p><p class="stack">Docker Compose, Nginx, PHP-FPM, MariaDB, Redis</p></div></li>
+      <li><div><a href="https://github.com/landyh-devops/ansible-samba-users">ansible-samba-users</a><h3>Serveur Samba automatisé</h3></div><div><p>Installation et mise à jour de Samba, création des utilisateurs, mots de passe et groupes avec Ansible et Ansible Vault.</p><p class="stack">Ansible, Jinja2, Vault, Samba</p></div></li>
+      <li><div><a href="https://github.com/landyh-devops/security-incident-playbooks">security-incident-playbooks</a><h3>Réponse à incidents de sécurité</h3></div><div><p>Outils et procédures tirés de deux incidents réels : un cryptominer sur un compte oublié et un site piraté par upload.</p><p class="stack">Bash, inotify, Fail2ban, Apache</p></div></li>
+      <li><div><a href="https://github.com/landyh-devops/bash-backup-toolkit">bash-backup-toolkit</a><h3>Sauvegardes en Bash</h3></div><div><p>Sauvegarde et restauration des bases et des sites, rotation, alertes mail et recherche de fichiers par date.</p><p class="stack">Bash, mysqldump, rsync, cron</p></div></li>
+      <li><div><a href="https://github.com/landyh-devops/monitoring-nagios-monit">monitoring-nagios-monit</a><h3>Supervision et alertes</h3></div><div><p>Seuils CPU, RAM et disque, alertes mail et redémarrage automatique des services.</p><p class="stack">Nagios, NRPE, Monit, ntopng</p></div></li>
+      <li><div><a href="https://github.com/landyh-devops/mail-server-hardening">mail-server-hardening</a><h3>Messagerie et délivrabilité</h3></div><div><p>Serveur mail interne relié à un hébergeur : relais SMTP authentifié, Fetchmail, SPF, DKIM et DMARC.</p><p class="stack">Postfix, SASL, Fetchmail, DNS</p></div></li>
+      <li><div><a href="https://github.com/landyh-devops/mikrotik-qos-config">mikrotik-qos-config</a><h3>QoS MikroTik</h3></div><div><p>Partage équitable de la bande passante, limite par utilisateur et priorité aux visioconférences.</p><p class="stack">RouterOS, PCQ, mangle, queue tree</p></div></li>
+      <li><div><a href="https://github.com/landyh-devops/iot-gps-aws-pipeline">iot-gps-aws-pipeline</a><h3>Pipeline GPS vers AWS</h3></div><div><p>Traceurs Teltonika vers Flespi, AWS IoT Core et une Lambda Python qui valide et stocke les positions.</p><p class="stack">AWS IoT Core, Lambda, Python, Terraform</p></div></li>
+    </ul>
   </div>
 </section>
 
 <section id="parcours">
   <div class="wrap">
     <h2>Parcours</h2>
+    <p class="lead">Du plus récent au plus ancien.</p>
     <ul class="timeline">
       <li>
         <h3>Solutions Engineer</h3>
-        <p class="meta">STELLARIX – Département Technologie · 2026 – Aujourd’hui</p>
+        <p class="org">STELLARIX, Département Technologie<span>2026 – aujourd’hui</span></p>
         <ul>
           <li>Conception de solutions d’infrastructure, de cloud et de sécurité.</li>
           <li>Dimensionnement, chiffrage et propositions techniques.</li>
@@ -281,51 +303,47 @@ footer{background:#0a1828;color:#8ea3b8;text-align:center;font-size:13px;padding
       </li>
       <li>
         <h3>Administratrice Systèmes et Réseaux</h3>
-        <p class="meta">OFFSHORE-VALUE TSIADANA · 2022 – 2026</p>
+        <p class="org">OFFSHORE-VALUE TSIADANA<span>2022 – 2026</span></p>
         <ul>
           <li>Administration et exploitation de serveurs Linux en production.</li>
           <li>Isolation d’applications dans Docker, reverse proxy Apache et Nginx.</li>
-          <li>Automatisation avec Ansible (Samba, utilisateurs) et scripts Bash de sauvegarde.</li>
+          <li>Automatisation avec Ansible et scripts Bash de sauvegarde.</li>
           <li>Supervision avec Nagios, Monit et ntopng.</li>
           <li>Réponse à des incidents de sécurité et durcissement des serveurs.</li>
-          <li>Messagerie : relais SMTP, SPF, DKIM et DMARC.</li>
-          <li>QoS MikroTik et pipeline GPS vers AWS IoT Core.</li>
-          <li>Pipeline CI/CD GitHub Actions avec Apache, Nginx et Tomcat.</li>
+          <li>Messagerie, QoS MikroTik, pipeline GPS vers AWS et CI/CD GitHub Actions.</li>
         </ul>
       </li>
       <li>
-        <h3>Administratrice Systèmes et Réseaux (stage)</h3>
-        <p class="meta">INGENOSYA MADAGASCAR · 2019</p>
+        <h3>Administratrice Systèmes et Réseaux, stage</h3>
+        <p class="org">INGENOSYA MADAGASCAR<span>2019</span></p>
       </li>
       <li>
-        <h3>Stage de fin d’études – Sécurité Réseau</h3>
-        <p class="meta">ARTEC MADAGASCAR · 2017 – 2018</p>
+        <h3>Stage de fin d’études en sécurité réseau</h3>
+        <p class="org">ARTEC MADAGASCAR<span>2017 – 2018</span></p>
       </li>
     </ul>
   </div>
 </section>
 
 <section id="formation">
-  <div class="wrap">
-    <div class="cols">
-      <div>
-        <h2>Formation</h2>
-        <ul class="list">
-          <li><span class="y">2022</span><span><b>Master II en Informatique, Réseaux et Systèmes</b><br>CNTEMAD</span></li>
-          <li><span class="y">2018</span><span><b>Licence en Télécommunications</b><br>Université E-media</span></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Certifications</h2>
-        <ul class="list">
-          <li><span class="y">2026</span><span><b>100 Days of Cloud – AWS et Azure</b> (en cours) – KodeKloud</span></li>
-          <li><span class="y">2025</span><span><b>100 Days of DevOps</b> – KodeKloud</span></li>
-          <li><span class="y">2025</span><span><b>Ansible niveau 4</b> – KodeKloud</span></li>
-          <li><span class="y">2024</span><span><b>Découvrez la méthodologie DevOps</b> – OpenClassrooms</span></li>
-          <li><span class="y">2023</span><span><b>Virtualisez votre architecture</b> – OpenClassrooms</span></li>
-          <li><span class="y">2022</span><span><b>Docker : installation et administration</b> – Alphorm</span></li>
-        </ul>
-      </div>
+  <div class="wrap cols">
+    <div>
+      <h2>Formation</h2>
+      <ul class="list">
+        <li><span class="y">2022</span><span>Master II en Informatique, Réseaux et Systèmes<small>CNTEMAD</small></span></li>
+        <li><span class="y">2018</span><span>Licence en Télécommunications<small>Université E-media</small></span></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Certifications</h2>
+      <ul class="list">
+        <li><span class="y">2026</span><span>100 Days of Cloud, AWS et Azure (en cours)<small>KodeKloud</small></span></li>
+        <li><span class="y">2025</span><span>100 Days of DevOps<small>KodeKloud</small></span></li>
+        <li><span class="y">2025</span><span>Ansible niveau 4<small>KodeKloud</small></span></li>
+        <li><span class="y">2024</span><span>Découvrez la méthodologie DevOps<small>OpenClassrooms</small></span></li>
+        <li><span class="y">2023</span><span>Virtualisez votre architecture<small>OpenClassrooms</small></span></li>
+        <li><span class="y">2022</span><span>Docker : installation et administration<small>Alphorm</small></span></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -333,8 +351,8 @@ footer{background:#0a1828;color:#8ea3b8;text-align:center;font-size:13px;padding
 <section class="contact" id="contact">
   <div class="wrap">
     <h2>Contact</h2>
-    <p>Une mission, un poste ou une question ? Écrivez-moi.</p>
-    <div class="btns" style="justify-content:center">
+    <p>Pour une mission, un poste ou une question, écrivez-moi.</p>
+    <div class="btns">
       <a class="btn primary" href="mailto:rahanitriniaina.landy@gmail.com">rahanitriniaina.landy@gmail.com</a>
       <a class="btn ghost" href="https://github.com/landyh-devops">GitHub</a>
     </div>
@@ -343,7 +361,7 @@ footer{background:#0a1828;color:#8ea3b8;text-align:center;font-size:13px;padding
 
 </main>
 
-<footer>© 2026 Landy RAHANITRINIAINA · Antananarivo, Madagascar</footer>
+<footer><div class="wrap">© 2026 Landy RAHANITRINIAINA</div></footer>
 
 </body>
 </html>
